@@ -1,0 +1,52 @@
+
+name: Build and Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Setup GitHub CLI
+        run: gh --version
+
+      - name: Generate next version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh release list --limit 1 --json tagName --jq '.[0].tagName // "0.0.0"')
+          latest=${latest#v}
+
+          IFS='.' read -r major minor patch <<< "$latest"
+          next="$major.$minor.$((patch + 1))"
+
+          echo "tag=v$next" >> "$GITHUB_OUTPUT"
+
+          echo "Latest release: $latest"
+          echo "Next release: v$next"
+
+      - name: Build and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          chmod +x release.sh
+          ./release.sh "${{ steps.version.outputs.tag }}"
