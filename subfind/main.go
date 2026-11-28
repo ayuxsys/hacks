@@ -18,7 +18,6 @@ var (
 	recSubfinderAddonArgs string
 	envPath               string
 	tag                   string
-	jsonOutputFile        string
 	startAPI              bool
 	apiPort               int64
 )
@@ -29,7 +28,6 @@ func main() {
 	flag.StringVar(&databaseURL, "u", "", "psql database url to use for connection (reads DB_URL from .env otherwise)")
 	flag.StringVar(&envPath, "e", filepath.Join(must(os.UserConfigDir()), "subfind", ".env"), "path to the .env file to load configurations from")
 	flag.StringVar(&tag, "t", "", "tag the data saved  (e.g. vdp/bbp)")
-	flag.StringVar(&jsonOutputFile, "o", "", "fetch database for bbp and vdp subdomains then save output and exit")
 	flag.BoolVar(&startAPI, "a", false, "start subfind api server")
 	flag.Int64Var(&apiPort, "p", 8000, "port to use for running the api server")
 
@@ -47,12 +45,6 @@ func main() {
 	fs.Parse(toolArgs)
 
 	initDBConnection()
-	if jsonOutputFile != "" {
-		if err := databaseConn.JsonOutput(jsonOutputFile); err != nil {
-			errL.Fatal(err)
-		}
-		return
-	}
 
 	if startAPI {
 		r := gin.Default()

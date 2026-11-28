@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 
@@ -45,18 +44,6 @@ func Connect(dsn string) error {
 	}
 	databaseConn = &Connection{DB: db}
 	return databaseConn.Migrate()
-}
-
-func (c *Connection) JsonOutput(path string) error {
-	var results []SubFinder
-	if err := c.Select("domain", "subs", "tag").Find(&results).Error; err != nil {
-		return err
-	}
-	data := must(json.Marshal(results))
-	file := must(os.OpenFile(path, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0644))
-	defer file.Close()
-	_, err := file.Write(data)
-	return err
 }
 
 func (SubFinder) TableName() string {
