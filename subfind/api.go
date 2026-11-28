@@ -64,16 +64,16 @@ func fetchTotalDomains(c *gin.Context) {
 		return
 	}
 
-	type domains struct {
+	type domain struct {
 		Domain string `json:"domain"`
 		ID     int    `json:"id"`
 		Tag    string `json:"tag"`
 	}
 
-	var response []domains
+	var response []domain
 
 	for _, d := range data {
-		response = append(response, domains{
+		response = append(response, domain{
 			Domain: d.Domain,
 			ID:     d.ID,
 			Tag:    d.Tag,
