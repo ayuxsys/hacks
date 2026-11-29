@@ -8,6 +8,13 @@ install:
 go install "github.com/ayuxsys/hacks/subfuzz@latest"
 ```
 
+dependecies:
+
+```bash
+go install github.com/projectdiscovery/alterx/cmd/alterx@latest
+go install github.com/d3mondev/puredns/v2@latest
+```
+
 usage:
 
 ```console

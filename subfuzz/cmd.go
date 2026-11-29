@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/ayuxsys/pkg/log"
 	"github.com/ayuxsys/pkg/must"
@@ -53,5 +54,6 @@ func fetchLatestResolver() []byte {
 	if err != nil {
 		log.Err.Fatalf("error while fetching resolvers url: %v", err)
 	}
+	log.OK.Printf("fetched %d resolvers from %q", len(strings.Split(string(resp), "\n")), resolversURL)
 	return resp
 }
