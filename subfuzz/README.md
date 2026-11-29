@@ -12,7 +12,15 @@ dependecies:
 
 ```bash
 go install github.com/projectdiscovery/alterx/cmd/alterx@latest
-go install github.com/d3mondev/puredns/v2@latest
+go install github.com/d3mondev/puredns/v2@latest  # requires massdns: https://github.com/blechschmidt/massdns
+
+# install massdns
+git clone "https://github.com/blechschmidt/massdns" --depth=1
+cd massdns
+make
+mv bin/massdns ~/go/bin
+cd ..
+rm -rf massdns
 ```
 
 usage:
