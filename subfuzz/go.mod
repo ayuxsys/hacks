@@ -1,4 +1,4 @@
-module subfuzz
+module github.com/ayuxsys/hacks/subfuzz
 
 go 1.26.2
 
