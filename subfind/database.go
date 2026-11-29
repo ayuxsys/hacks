@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/ayuxsys/hacks/subfind/model"
 	"github.com/joho/godotenv"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -39,5 +40,5 @@ func Connect(dsn string) error {
 }
 
 func (c *Connection) Migrate() error {
-	return c.AutoMigrate(&Model{})
+	return c.AutoMigrate(&model.SubFind{})
 }
