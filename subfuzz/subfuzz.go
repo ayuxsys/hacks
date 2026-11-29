@@ -14,11 +14,11 @@ import (
 
 func subfuzz(subs []string, outputFile string) error {
 	s := shell{name: "alterx", stdin: strings.Join(subs, "\n")}
-	permtsFile := must.Eval(os.CreateTemp("", "alterx-*.txt"))
-	defer must.Panic(os.Remove(permtsFile.Name()))
-	defer permtsFile.Close()
+	altxFile := must.Eval(os.CreateTemp("", "alterx-*.txt"))
+	altxFile.Close()
+	defer must.Panic(os.Remove(altxFile.Name()))
 
-	if _, err := s.execute("-o", permtsFile.Name()); err != nil {
+	if _, err := s.execute("-o", altxFile.Name()); err != nil {
 		return fmt.Errorf("error while creating permutations with alterx 'shell.Execute': %v", err)
 	}
 
@@ -27,13 +27,13 @@ func subfuzz(subs []string, outputFile string) error {
 	resolversFile := filepath.Join(must.Eval(os.UserConfigDir()), "puredns", "resolvers.txt")
 	must.Panic(setupResolver(resolversFile))
 
-	if _, err := s.execute("resolve", permtsFile.Name(), "-r", resolversFile, "-l", strconv.Itoa(rateLimit), "-w", outputFile); err != nil {
+	if _, err := s.execute("resolve", altxFile.Name(), "-r", resolversFile, "-l", strconv.Itoa(rateLimit), "-w", outputFile); err != nil {
 		return fmt.Errorf("error while fuzzing subdomains with puredns 'shell.Execute': %v", err)
 	}
 	return nil
 }
 
-// setupResolver sets up the resolver file to the provided path
+// setupResolver fetches and write a list of resolvers to the provided path
 func setupResolver(path string) error {
 	return os.WriteFile(path, fetchLatestResolver(), 0644)
 }
