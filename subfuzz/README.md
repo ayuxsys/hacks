@@ -3,7 +3,7 @@
 install:
 
 ```bash
-go install "github.com/ayuxsys/hacks/subfind@latest"
+go install "github.com/ayuxsys/hacks/subfuzz@latest"
 ```
 
 usage:
