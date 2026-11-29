@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"strings"
+
+	"github.com/ayuxsys/hacks/subfind/model"
 )
 
 type Result struct {
@@ -51,7 +53,7 @@ func findSubdomain(wc string) error {
 	// }
 
 	if databaseConn != nil {
-		subfinder := &Model{
+		subfinder := &model.SubFind{
 			Domain: wc,
 			Subs:   subs,
 			Tag:    tag,
