@@ -21,7 +21,9 @@ type shell struct {
 // execCmd executes a command with it's args and retunrs stdout or err which also contains stderr
 func (s shell) execute(args ...string) (string, error) {
 	cmd := exec.Command(s.name, args...)
-	cmd.Stdin = strings.NewReader(s.stdin)
+	if s.stdin != "" {
+		cmd.Stdin = strings.NewReader(s.stdin)
+	}
 
 	var stdout bytes.Buffer
 	cmd.Stdout = &stdout
