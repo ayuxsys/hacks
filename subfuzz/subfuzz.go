@@ -1,55 +1,54 @@
 package main
 
 import (
-	"crypto/rand"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 
-	"github.com/ayuxsys/pkg/file"
 	"github.com/ayuxsys/pkg/log"
 
 	"github.com/ayuxsys/pkg/must"
 	"github.com/ayuxsys/pkg/request"
 )
 
+// subfuzz creates permuations from the provided subdomains using alterx
+// it then resolves the subdomains using puredns
+// if outputFile is empty it outputs to stdout instead
 func subfuzz(subs []string, outputFile string) error {
 	if len(subs) == 0 {
 		return nil
 	}
 
-	var stdoutOutput bool
-	if outputFile == "" {
-		outputFile = filepath.Join(os.TempDir(), rand.Text())
-		defer must.Warn(os.Remove(outputFile))
-		stdoutOutput = true
-	}
-
-	s := shell{name: "alterx", stdin: strings.Join(subs, "\n")}
+	s := shell{name: "alterx", stdin: strings.Join(subs, "\n"), stdout: io.Discard}
 	altxFile := must.Eval(os.CreateTemp("", "alterx-*.txt"))
 	altxFile.Close()
 	defer must.Warn(os.Remove(altxFile.Name()))
 
-	if _, err := s.execute("-o", altxFile.Name()); err != nil {
+	if err := s.execute("-o", altxFile.Name()); err != nil {
 		return fmt.Errorf("error while creating permutations with alterx 'shell.Execute': %v", err)
 	}
 
-	s = shell{name: "puredns"}
+	return runPureDNS(altxFile.Name(), outputFile)
+}
 
+func runPureDNS(inputSubsPath string, outputFile string) error {
 	resolversFile := filepath.Join(must.Eval(os.UserConfigDir()), "puredns", "resolvers.txt")
 	must.Panic(setupResolver(resolversFile))
 
-	if _, err := s.execute("resolve", altxFile.Name(), "-r", resolversFile, "-l", strconv.Itoa(rateLimit), "-w", outputFile); err != nil {
-		return fmt.Errorf("error while fuzzing subdomains with puredns 'shell.Execute': %v", err)
-	}
-	log.OK.Println("wrote to", outputFile)
+	shell := shell{name: "puredns", stdout: os.Stdout}
 
-	if stdoutOutput {
-		for _, s := range file.MustPathToSlice(outputFile) {
-			fmt.Println(s)
-		}
+	args := []string{
+		"resolve", inputSubsPath,
+		"-r", resolversFile,
+		"-l", strconv.Itoa(rateLimit),
+		"-w", outputFile,
+	}
+
+	if err := shell.execute(args...); err != nil {
+		return fmt.Errorf("'shell.execute': %v", err)
 	}
 
 	return nil

@@ -1,0 +1,2 @@
+- [ ] [database.go](./database.go) resource extensive to open file read stdout instead
+- [ ] [shell.go](./shell.go) streaming to stdout sometimes leads to stderr getting written before stdout i.e. incorrect order

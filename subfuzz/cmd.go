@@ -15,6 +15,7 @@ var (
 	rateLimit     int
 	resolversURL  string
 	envPath       = filepath.Join(must.Eval(os.UserConfigDir()), "subfuzz", ".env")
+	silent        bool
 )
 
 func init() {
@@ -24,5 +25,6 @@ func init() {
 	pflag.StringVarP(&outputFile, "output", "o", "", "path to the output file to write fuzzed subs into")
 	pflag.IntVarP(&rateLimit, "rl", "l", 500, "limit total dns queries per second (0 = unlimited)")
 	pflag.StringVarP(&resolversURL, "resolvers-url", "r", "https://raw.githubusercontent.com/trickest/resolvers/refs/heads/main/resolvers-trusted.txt", "url hosting dns resolvers")
+	pflag.BoolVarP(&silent, "silent", "s", false, "run in silent mode")
 	pflag.Parse()
 }

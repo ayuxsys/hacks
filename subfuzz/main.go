@@ -10,6 +10,7 @@ import (
 )
 
 func main() {
+	preRunMain()
 	if input == "pg" {
 		scanDatabase()
 		return
@@ -23,6 +24,12 @@ func main() {
 	}
 	if err := subfuzz(inputSubs, outputFile); err != nil {
 		log.Err.Fatalf("'subfuzz': %v", err)
+	}
+}
+
+func preRunMain() {
+	if silent {
+		log.Disable()
 	}
 }
 
