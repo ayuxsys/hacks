@@ -1,5 +1,7 @@
 ## subfuzz
 
+`subdomains -> alterx -> fetch resolver URL -> puredns -> fuzzed subs`
+
 install:
 
 ```bash
@@ -23,4 +25,17 @@ scan database (tl;dr - fetches previously enumerated passive subs by [subfind](h
 
 ```sh
 DB_URL="" subfuzz -i pg
+```
+
+pipe subs:
+
+```console
+$ echo -e "example.com\ntest.org\nhackerone.com" | subfuzz -s
+api.test.org
+www.example.com
+docs.hackerone.com
+www.hackerone.com
+api.hackerone.com
+mta-sts.hackerone.com
+origin.test.org
 ```
