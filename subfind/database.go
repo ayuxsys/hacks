@@ -16,14 +16,6 @@ type Connection struct {
 	*gorm.DB
 }
 
-// model
-type SubFinder struct {
-	ID     int
-	Domain string   `json:"domain"`
-	Subs   []string `gorm:"serializer:json" json:"subs"`
-	Tag    string   `json:"tag"`
-}
-
 func initDBConnection() {
 	if databaseURL == "" {
 		if err := godotenv.Load(envPath); err != nil {
@@ -46,10 +38,6 @@ func Connect(dsn string) error {
 	return databaseConn.Migrate()
 }
 
-func (SubFinder) TableName() string {
-	return "subfinder"
-}
-
 func (c *Connection) Migrate() error {
-	return c.AutoMigrate(&SubFinder{})
+	return c.AutoMigrate(&Model{})
 }

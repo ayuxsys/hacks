@@ -15,7 +15,7 @@ func TestMain(t *testing.M) {
 func TestPushSubdomain(t *testing.T) {
 	require.NoError(t, Connect(os.Getenv("DB_URL")))
 	require.NoError(t, databaseConn.Migrate())
-	subdomains := SubFinder{
+	subdomains := Model{
 		Domain: "example.com",
 		Subs:   []string{"foobar.example.com", "test.example.com", "zeehaha.example.com"},
 	}

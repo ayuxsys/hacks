@@ -1,11 +1,13 @@
 package main
 
 import (
-	"log"
 	"os"
+
+	"github.com/ayuxsys/pkg/log"
 
 	"github.com/ayuxsys/pkg/file"
 	"github.com/ayuxsys/pkg/must"
+	"github.com/joho/godotenv"
 )
 
 func main() {
@@ -16,4 +18,11 @@ func main() {
 	if err := subfuzz(file.MustToSlice(f), outputFile); err != nil {
 		log.Fatalf("'subfuzz': %v", err)
 	}
+}
+
+func scanDatabase() {
+	if err := godotenv.Load(envPath); err != nil {
+		log
+	}
+	conn := ConnnectDatabase()
 }

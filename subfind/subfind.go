@@ -51,7 +51,7 @@ func findSubdomain(wc string) error {
 	// }
 
 	if databaseConn != nil {
-		subfinder := &SubFinder{
+		subfinder := &Model{
 			Domain: wc,
 			Subs:   subs,
 			Tag:    tag,

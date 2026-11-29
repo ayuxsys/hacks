@@ -26,7 +26,7 @@ func fetchSubs(c *gin.Context) {
 	domain := c.Query("domain")
 	id := c.Query("id")
 
-	var subFind SubFinder
+	var subFind Model
 	if id != "" {
 		if err := databaseConn.Select("domain", "subs", "tag").Where("id=(?)", id).First(&subFind).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -53,7 +53,7 @@ func fetchSubs(c *gin.Context) {
 }
 
 func fetchTotalDomains(c *gin.Context) {
-	var data []SubFinder
+	var data []Model
 	if err := databaseConn.Select("domain", "id", "tag").Find(&data).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			c.JSON(http.StatusNotFound, gin.H{"error": "record not found"})
@@ -85,7 +85,7 @@ func fetchTotalDomains(c *gin.Context) {
 
 func totalDomainsCount(c *gin.Context) {
 	var count int64
-	if err := databaseConn.Model(&SubFinder{}).Count(&count).Error; err != nil {
+	if err := databaseConn.Model(&Model{}).Count(&count).Error; err != nil {
 		writeServerError(c)
 		errL.Print(err)
 		return

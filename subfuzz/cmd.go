@@ -8,6 +8,7 @@ var (
 	outputFile    string
 	rateLimit     int
 	resolversURL  string
+	envPath       string
 )
 
 func init() {
