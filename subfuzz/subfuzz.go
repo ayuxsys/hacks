@@ -4,14 +4,10 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 
-	"github.com/ayuxsys/pkg/log"
-
 	"github.com/ayuxsys/pkg/must"
-	"github.com/ayuxsys/pkg/request"
 )
 
 // subfuzz creates permuations from the provided subdomains using alterx
@@ -35,8 +31,7 @@ func subfuzz(subs []string, outputFile string) error {
 }
 
 func runPureDNS(inputSubsPath string, outputFile string) error {
-	resolversFile := filepath.Join(must.Eval(os.UserConfigDir()), "puredns", "resolvers.txt")
-	must.Panic(setupResolver(resolversFile))
+	must.Panic(setupResolver())
 
 	shell := shell{name: "puredns", stdout: os.Stdout}
 
@@ -52,18 +47,4 @@ func runPureDNS(inputSubsPath string, outputFile string) error {
 	}
 
 	return nil
-}
-
-// setupResolver fetches and write a list of resolvers to the provided path
-func setupResolver(path string) error {
-	return os.WriteFile(path, fetchLatestResolver(), 0644)
-}
-
-// fetchLatestResolver fetches a list of resolver from 'resolversURL' (must be seperated by newline)
-func fetchLatestResolver() []byte {
-	resp, err := request.SimpleGet(resolversURL)
-	if err != nil {
-		log.Err.Fatalf("error while fetching resolvers url: %v", err)
-	}
-	return resp
 }
