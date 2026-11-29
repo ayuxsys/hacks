@@ -15,11 +15,18 @@ func main() {
 		return
 	}
 
-	var f *os.File
-	defer f.Close()
-	f = must.Eval(os.Open(input))
-
-	if err := subfuzz(file.MustToSlice(f), outputFile); err != nil {
+	var inputSubs []string
+	if isPipedStdin() {
+		inputSubs = file.MustToSlice(os.Stdin)
+	} else if input != "" {
+		inputSubs = file.MustPathToSlice(input)
+	}
+	if err := subfuzz(inputSubs, outputFile); err != nil {
 		log.Err.Fatalf("'subfuzz': %v", err)
 	}
+}
+
+func isPipedStdin() bool {
+	fi := must.Eval(os.Stdin.Stat())
+	return (fi.Mode() & os.ModeCharDevice) == 0
 }
