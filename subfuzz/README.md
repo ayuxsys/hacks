@@ -19,7 +19,7 @@ Usage of subfuzz:
       --stderr string          log stderr of commands executed to file (default = stderr of subfuzz)
 ```
 
-scan database (tl;dr - fetches previously enumerated passive subs by [subfind](https://github.com/ayuxsys/hacks/subfind) in the psql database fuzzes updates new subs in the same database):
+scan database (tl;dr - fetches previously enumerated passive subs by [subfind](https://github.com/ayuxsys/hacks/blob/main/subfind/model/model.go) in the psql database fuzzes updates new subs in the same table):
 
 ```sh
 DB_URL="" subfuzz -i pg
