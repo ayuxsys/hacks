@@ -25,6 +25,7 @@ func subfuzz(subs []string, outputFile string) error {
 	s = shell{name: "puredns"}
 
 	resolversFile := filepath.Join(must.Eval(os.UserConfigDir()), "puredns", "resolvers.txt")
+	must.Panic(setupResolver(resolversFile))
 
 	if _, err := s.execute("resolve", permtsFile.Name(), "-r", resolversFile, "-l", strconv.Itoa(rateLimit), "-w", outputFile); err != nil {
 		return fmt.Errorf("error while fuzzing subdomains with puredns 'shell.Execute': %v", err)
