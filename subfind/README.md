@@ -2,6 +2,8 @@
 
 TL;DR: enumerate subdomains for a domain or wildcard (normalize wildcard to domain), save results to a psql db, later spin up an API server to fetch subs from the db
 
+install: `go install "github.com/ayuxsys/hacks/subfind@latest"`
+
 ```console
 $ cat .env_tmp  # psql database url
 DATABASE_URL=""

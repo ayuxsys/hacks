@@ -1,4 +1,12 @@
-## Subfuzz
+## subfuzz
+
+install:
+
+```bash
+go install "github.com/ayuxsys/hacks/subfind@latest"
+```
+
+usage:
 
 ```console
 $ subfuzz -h
