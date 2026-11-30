@@ -1,8 +1,10 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 
 	"github.com/ayuxsys/pkg/log"
@@ -42,7 +44,19 @@ func init() {
 		"path to save fetched DNS resolvers to and load DNS resolvers from")
 	pflag.BoolVarP(&silent,
 		"silent", "s", false, "run in silent mode")
+	showVersion := pflag.BoolP("version", "v", false, "show version and exit")
+
 	pflag.Parse()
+
+	if *showVersion {
+		var version string
+		if info, ok := debug.ReadBuildInfo(); ok {
+			version = info.Main.Version
+		}
+
+		fmt.Fprint(os.Stderr, version)
+		os.Exit(0)
+	}
 
 	if err := godotenv.Load(envPath); err != nil {
 		log.Warn.Printf("failed to load %q file: %v", envPath, err)
