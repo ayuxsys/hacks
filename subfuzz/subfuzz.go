@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/ayuxsys/pkg/log"
 	"github.com/ayuxsys/pkg/must"
 )
 
@@ -31,6 +32,7 @@ func subfuzz(subs []string, outputFile string) error {
 }
 
 func runPureDNS(inputSubsPath string, outputFile string) error {
+	log.Info.Printf("resolving %q using PureDNS", inputSubsPath)
 	if err := setupResolver(); err != nil {
 		return fmt.Errorf("error while fetching resolver: %v", err)
 	}
