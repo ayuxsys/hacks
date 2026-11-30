@@ -3,7 +3,7 @@ package model
 type SubFind struct {
 	ID     int
 	Domain string   `json:"domain"`
-	Subs   []string `gorm:"serializer:json" json:"subs"`
+	Subs   []string `gorm:"serializer:json;type:jsonb" json:"subs"`
 	Tag    string   `json:"tag"`
 }
 
