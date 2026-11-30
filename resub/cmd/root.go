@@ -4,9 +4,9 @@ import (
 	"errors"
 	"log"
 
-	"github.com/ayuxsec/resub/internal/utils"
-	"github.com/ayuxsec/resub/pkg/resub"
-	"github.com/ayuxsec/resub/pkg/version"
+	"github.com/ayuxsys/hacks/resub/internal/utils"
+	"github.com/ayuxsys/hacks/resub/pkg/resub"
+	"github.com/ayuxsys/hacks/resub/pkg/version"
 	"github.com/spf13/cobra"
 )
 

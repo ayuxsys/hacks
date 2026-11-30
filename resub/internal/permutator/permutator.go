@@ -5,7 +5,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/ayuxsec/resub/internal/utils"
+	"github.com/ayuxsys/hacks/resub/internal/utils"
 )
 
 type Permutator struct {

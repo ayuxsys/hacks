@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 
-	"github.com/ayuxsec/resub/cmd"
+	"github.com/ayuxsys/hacks/resub/cmd"
 )
 
 func main() {

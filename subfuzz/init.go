@@ -21,8 +21,9 @@ var (
 	input         string
 	outputFile    string
 	rateLimit     int
-	resolversURL  string
 	envPath       = filepath.Join(cfgDir, "subfuzz", ".env")
+	resolveOnly   bool
+	resolversURL  string
 	resolversFile = filepath.Join(cfgDir, "puredns", "resolvers.txt")
 	silent        bool
 )
@@ -40,8 +41,10 @@ func init() {
 		"limit total dns queries per second (0 = unlimited)")
 	pflag.StringVarP(&resolversURL, "resolvers-url", "u", resolversURL,
 		"URL to fetch DNS resolvers from (loads RESOLVERS_URL in .env if not set)")
-	pflag.StringVarP(&resolversFile, "resolvers-file", "r", resolversFile,
+	pflag.StringVarP(&resolversFile, "resolvers-file", "f", resolversFile,
 		"path to save fetched DNS resolvers to and load DNS resolvers from")
+	pflag.BoolVarP(&resolveOnly,
+		"resolve", "r", false, "skip creating permutations with alterx and only resolve the input hosts instead")
 	pflag.BoolVarP(&silent,
 		"silent", "s", false, "run in silent mode")
 	showVersion := pflag.BoolP("version", "v", false, "show version and exit")

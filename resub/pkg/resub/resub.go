@@ -5,8 +5,8 @@ import (
 
 	"log"
 
-	"github.com/ayuxsec/resub/internal/permutator"
-	"github.com/ayuxsec/resub/internal/utils"
+	"github.com/ayuxsys/hacks/resub/internal/permutator"
+	"github.com/ayuxsys/hacks/resub/internal/utils"
 )
 
 type Resub struct {

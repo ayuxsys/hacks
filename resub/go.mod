@@ -1,4 +1,4 @@
-module github.com/ayuxsec/resub
+module github.com/ayuxsys/hacks/resub
 
 go 1.26.2
 

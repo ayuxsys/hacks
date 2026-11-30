@@ -4,7 +4,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/ayuxsec/resub/internal/utils/shell"
+	"github.com/ayuxsys/hacks/resub/internal/utils/shell"
 )
 
 var (
