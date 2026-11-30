@@ -2,6 +2,27 @@
 
 Subdomain permutation tool for recon.
 
+single domain
+
+```console
+$ cat /tmp/words.txt
+example
+www
+test
+
+$ resub FUZZ.tt.example.com -w /tmp/words.txt
+example.tt.example.com
+www.tt.example.com
+test.tt.example.com
+
+$ resub example.com -w /tmp/words.txt
+example.example.com
+www.example.com
+test.example.com
+```
+
+subs
+
 ```console
 $ cat domains.txt
 staging-prod.example.com
