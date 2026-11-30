@@ -36,7 +36,7 @@ Usage of subfuzz:
   -u, --resolvers-url string    URL to fetch DNS resolvers from (loads RESOLVERS_URL in .env if not set)
   -l, --rl int                  limit total dns queries per second (0 = unlimited) (default 500)
   -s, --silent[=true|false]     run in silent mode
-      --stderr string           log stderr of commands executed to file (default = stderr of subfuzz; use -s flag to discard)
+      --stderr string           log stderr of commands executed to file (default = stderr of subfuzz; use /dev/null flag to discard)
   -v, --version[=true|false]    show version and exit
 ```
 
