@@ -38,7 +38,7 @@ func scanDatabase() {
 	var s model.SubFind
 	for id := 1; id <= int(totalDomainsCount); id++ {
 		log.Info.Println("fetching domain id", id)
-		if err := conn.Select("domain", "subs").Where("id=(?)", id).First(&s).Error; err != nil {
+		if err := conn.Select("*").Where("id=(?)", id).First(&s).Error; err != nil {
 			log.Err.Printf("error fetching domain id=%d: %v", id, err)
 			continue
 		}
@@ -59,11 +59,9 @@ func scanDatabase() {
 		finalSubs := slice.DeDupe(append(s.Subs, fuzzedSubs...))
 		log.Info.Printf("unique subs=%d, domain=%q", len(finalSubs), s.Domain)
 
-		err := conn.Model(&s).
-			Where("id=(?)", id).
-			Update("subs", finalSubs).Error
+		s.Subs = finalSubs
 
-		if err != nil {
+		if err := conn.Save(&s); err != nil {
 			log.Err.Printf("error pushing subdomains domain id=%d: %v", id, err)
 			continue
 		}
