@@ -51,7 +51,7 @@ func scanDatabase() {
 		}
 
 		fuzzedSubs := file.MustPathToSlice(out)
-		log.Info.Printf("fuzzed subs=%d, domain=%q", len(fuzzedSubs), s.Domain)
+		log.Info.Printf("fuzzed_subs=%d, domain=%q", len(fuzzedSubs), s.Domain)
 
 		finalSubs := slice.DeDupe(append(s.Subs, fuzzedSubs...))
 		log.Info.Printf("final_subs=%d, domain=%q", len(finalSubs), s.Domain)
