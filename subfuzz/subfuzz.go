@@ -32,7 +32,6 @@ func subfuzz(subs []string, outputFile string) error {
 }
 
 func runPureDNS(inputSubsPath string, outputFile string) error {
-	log.Info.Printf("resolving %q using PureDNS", inputSubsPath)
 	if err := setupResolver(); err != nil {
 		return fmt.Errorf("error while fetching resolver: %v", err)
 	}
@@ -46,6 +45,7 @@ func runPureDNS(inputSubsPath string, outputFile string) error {
 		"-w", outputFile,
 	}
 
+	log.Info.Printf("resolving %q using PureDNS", inputSubsPath)
 	if err := shell.execute(args...); err != nil {
 		return fmt.Errorf("'shell.execute': %v", err)
 	}
