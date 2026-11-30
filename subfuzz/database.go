@@ -61,7 +61,7 @@ func scanDatabase() {
 
 		s.Subs = finalSubs
 
-		if err := conn.Save(&s); err != nil {
+		if err := conn.Save(&s).Error; err != nil {
 			log.Err.Printf("error pushing subdomains domain id=%d: %v", id, err)
 			continue
 		}
