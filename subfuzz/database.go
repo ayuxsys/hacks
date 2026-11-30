@@ -60,6 +60,12 @@ func scanDatabase() {
 		finalSubs := slice.DeDupe(append(s.Subs, fuzzedSubs...))
 		log.Info.Printf("final_subs=%d, domain=%q", len(finalSubs), s.Domain)
 
+		// no new subdomains found through fuzzing nothing to do
+		if len(finalSubs) == len(s.Subs) {
+			log.Info.Println("no unique subdomains found :(")
+			continue
+		}
+
 		s.Subs = finalSubs
 
 		err := conn.Save(&s).Error
