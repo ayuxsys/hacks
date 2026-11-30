@@ -10,7 +10,6 @@ import (
 	"github.com/ayuxsys/pkg/log"
 	"github.com/ayuxsys/pkg/must"
 	"github.com/ayuxsys/pkg/slice"
-	"github.com/joho/godotenv"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -22,9 +21,6 @@ type DatabaseConnection struct {
 
 func scanDatabase() {
 	log.Info.Println("scanning postgres database")
-	if err := godotenv.Load(envPath); err != nil {
-		log.Err.Printf("failed to load %q file: %v", envPath, err)
-	}
 
 	conn := ConnnectDB(os.Getenv("DB_URL"))
 	var totalDomainsCount int64

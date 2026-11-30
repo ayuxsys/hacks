@@ -8,6 +8,7 @@ import (
 	"github.com/ayuxsys/pkg/log"
 	"github.com/ayuxsys/pkg/must"
 	"github.com/ayuxsys/pkg/request"
+	"github.com/joho/godotenv"
 	"github.com/spf13/pflag"
 )
 
@@ -21,28 +22,40 @@ var (
 	resolversURL  string
 	envPath       = filepath.Join(cfgDir, "subfuzz", ".env")
 	resolversFile = filepath.Join(cfgDir, "puredns", "resolvers.txt")
-	fetchResolver bool
 	silent        bool
 )
 
 func init() {
-	pflag.StringVar(&stderrLogFile, "stderr", "", "log stderr of commands executed to file (default = stderr of subfuzz)")
-	pflag.StringVarP(&input, "input", "i", "", "input subdomains to fuzz (<file>|pg)")
-	pflag.StringVarP(&envPath, "env", "e", envPath, "path to the env file to load")
-	pflag.StringVarP(&outputFile, "output", "o", "", "path to the output file to write fuzzed subs into")
-	pflag.IntVarP(&rateLimit, "rl", "l", 500, "limit total dns queries per second (0 = unlimited)")
-
-	pflag.StringVarP(&resolversURL, "resolvers-url", "u", "https://raw.githubusercontent.com/trickest/resolvers/refs/heads/main/resolvers-trusted.txt", "url hosting dns resolvers")
-	pflag.StringVarP(&resolversFile, "resolvers-file", "r", resolversFile, "path to the resolvers file to use or download, save and then use")
-	pflag.BoolVarP(&fetchResolver, "fetch-resolvers", "f", fetchResolver, "fetch latest resolver before enumerating (fetches each run in pg scan)")
-
-	pflag.BoolVarP(&silent, "silent", "s", false, "run in silent mode")
+	pflag.StringVar(&stderrLogFile, "stderr", "",
+		"log stderr of commands executed to file (default = stderr of subfuzz; use -s flag to discard)")
+	pflag.StringVarP(&input, "input", "i", "",
+		"input subdomains to fuzz (<file>|pg)")
+	pflag.StringVarP(&envPath, "env", "e", envPath,
+		"path to the env file to load")
+	pflag.StringVarP(&outputFile, "output", "o", "",
+		"path to the output file to write fuzzed subs into")
+	pflag.IntVarP(&rateLimit, "rl", "l", 500,
+		"limit total dns queries per second (0 = unlimited)")
+	pflag.StringVarP(&resolversURL, "resolvers-url", "u", resolversURL,
+		"URL to fetch DNS resolvers from (loads RESOLVERS_URL in .env if not set)")
+	pflag.StringVarP(&resolversFile, "resolvers-file", "r", resolversFile,
+		"path to save fetched DNS resolvers to and load DNS resolvers from")
+	pflag.BoolVarP(&silent,
+		"silent", "s", false, "run in silent mode")
 	pflag.Parse()
+
+	if err := godotenv.Load(envPath); err != nil {
+		log.Warn.Printf("failed to load %q file: %v", envPath, err)
+	}
 }
 
 // setupResolver fetches and write a list of resolvers to the provided path
 func setupResolver() error {
-	if fetchResolver {
+	if resolversURL == "" {
+		resolversURL = os.Getenv("RESOLVERS_URL")
+	}
+
+	if resolversURL != "" {
 		return os.WriteFile(resolversFile, fetchLatestResolver(), 0644)
 	}
 	return nil
