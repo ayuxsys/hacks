@@ -38,7 +38,6 @@ Usage of subfuzz:
   -s, --silent[=true|false]     run in silent mode
       --stderr string           log stderr of commands executed to file (default = stderr of subfuzz; use -s flag to discard)
   -v, --version[=true|false]    show version and exit
-╭─ayux at DESKTOP-DLRE4OP in /mnt/c/Users/ayux/ayux/hacks/subfu
 ```
 
 scan database (tl;dr - fetches previously enumerated passive subs by [subfind](https://github.com/ayuxsys/hacks/blob/main/subfind/model/model.go) in the psql database fuzzes updates new subs in the same table):
