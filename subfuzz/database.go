@@ -61,7 +61,11 @@ func scanDatabase() {
 
 		s.Subs = finalSubs
 
-		if err := conn.Save(&s).Error; err != nil {
+		err := conn.Model(&model.SubFind{}).
+			Where("id=(?)", id).
+			Update("subs", finalSubs).Error
+
+		if err != nil {
 			log.Err.Printf("error pushing subdomains domain id=%d: %v", id, err)
 			continue
 		}
