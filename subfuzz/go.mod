@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/ayuxsys/hacks/subfind v0.1.2
-	github.com/ayuxsys/pkg v0.1.4
+	github.com/ayuxsys/pkg v0.1.6
 	github.com/joho/godotenv v1.5.1
 	github.com/spf13/pflag v1.1.0
 	gorm.io/driver/postgres v1.6.3
@@ -22,6 +22,7 @@ require (
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	golang.org/x/sync v0.19.0 // indirect
-	golang.org/x/sys v0.42.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
 	golang.org/x/text v0.34.0 // indirect
 )
