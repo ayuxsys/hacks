@@ -3,6 +3,8 @@ package main
 import (
 	"os"
 
+	lf "log"
+
 	"github.com/ayuxsys/pkg/log"
 
 	"github.com/ayuxsys/pkg/file"
@@ -28,6 +30,8 @@ func main() {
 }
 
 func preRunMain() {
+	log.SetFlags(0)
+	log.Err.SetFlags(lf.Lshortfile)
 	if silent {
 		log.Disable()
 	}
