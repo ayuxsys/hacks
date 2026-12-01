@@ -8,5 +8,5 @@ type SubFind struct {
 }
 
 func (SubFind) TableName() string {
-	return "subfinder"
+	return "subfind"
 }
