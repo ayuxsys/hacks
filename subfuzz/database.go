@@ -1,13 +1,18 @@
 package main
 
 import (
+	"os"
+	"os/signal"
+	"strconv"
 	"strings"
+	"syscall"
 
 	"github.com/ayuxsys/hacks/subfind/model"
 	sfModel "github.com/ayuxsys/hacks/subfuzz/pkg/model"
 	"github.com/ayuxsys/pkg/file"
 	"github.com/ayuxsys/pkg/log"
 	"github.com/ayuxsys/pkg/must"
+	"gopkg.in/ini.v1"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -15,6 +20,31 @@ import (
 
 type DatabaseConnection struct {
 	*gorm.DB
+}
+
+// deferResumeState loads start index from resume file if it's not empty otherwise it returns 1
+func deferResumeState() int {
+	if resumeFile != "" {
+		cfg, err := ini.Load(resumeFile)
+		if err != nil {
+			log.Err.Fatal(err)
+		}
+		return cfg.Section("").Key("id").MustInt(0)
+	}
+
+	return 1
+}
+
+func writeResume(idx int) {
+	cfg := ini.Empty()
+	cfg.Section("").Key("id").SetValue(strconv.Itoa(idx))
+
+	if err := cfg.SaveTo("resume.cfg"); err != nil {
+		log.Err.Printf("failed to write resume.cfg: %v", err)
+		return
+	}
+
+	log.Info.Printf("resume.cfg saved. Next starting ID: %d", idx)
 }
 
 func scanDatabase(cfg Config) {
@@ -32,7 +62,37 @@ func scanDatabase(cfg Config) {
 
 	log.Info.Printf("found %d domains in the subfind table", int(totalDomainsCount))
 
-	for id := 1; id <= int(totalDomainsCount); id++ {
+	// write resume.cfg on Ctrl+C
+	sigChan := make(chan os.Signal, 1)
+	signal.Notify(sigChan, os.Interrupt, syscall.SIGTERM)
+	defer signal.Stop(sigChan)
+
+	// tracks the ID to resume from
+	currentID := deferResumeState()
+
+	// listen for Ctrl+C concurrently
+	shutdown := make(chan struct{})
+	go func() {
+		<-sigChan
+
+		log.Info.Println("Received Ctrl+C, preparing graceful shutdown...")
+
+		writeResume(currentID)
+
+		close(shutdown)
+	}()
+
+	for id := currentID; id <= int(totalDomainsCount); id++ {
+		// Exit if Ctrl+C was received
+		select {
+		case <-shutdown:
+			log.Info.Println("Shutdown complete")
+			return
+		default:
+		}
+
+		currentID = id
+
 		log.Info.Println("fetching domain id from subfind table", id)
 
 		// select passive subs from subfind

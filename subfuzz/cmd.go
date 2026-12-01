@@ -18,6 +18,7 @@ var (
 	outputFile        string
 	rateLimit         int
 	cfgPath           = filepath.Join(_cfgDir, "subfuzz", "config.toml")
+	resumeFile        string
 	resolveOnly       bool
 	resolversURL      string
 	resolversFile     = filepath.Join(_cfgDir, "puredns", "resolvers.txt")
@@ -44,6 +45,8 @@ func parseFlags() {
 		"path to save fetched DNS resolvers to and load DNS resolvers from")
 	pflag.BoolVarP(&resolveOnly,
 		"resolve", "r", false, "skip creating permutations with alterx and only resolve the input hosts instead")
+	pflag.StringVarP(&resumeFile, "resume", "p", "",
+		"Path to the resume file to use for continuining from a previous postgres scan")
 	pflag.BoolVarP(&silent,
 		"silent", "s", false, "run in silent mode")
 	showVersion := pflag.BoolP("version", "v", false, "show version and exit")
