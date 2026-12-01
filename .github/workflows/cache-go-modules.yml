@@ -3,7 +3,7 @@ name: Warm Go Module Cache
 on:
   push:
     tags:
-      - "*"
+      - "**"
 
 permissions:
   contents: read
