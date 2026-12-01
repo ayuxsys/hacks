@@ -74,7 +74,12 @@ func runResub(domain string) []string {
 
 	s := shell{name: "resub", stdout: &stdout}
 
-	if err := s.execute(domain, "-m", "tiny", "-i", "*"); err != nil {
+	if resubWordlistMode == "" {
+		log.Warn.Println("no mode provided for creating wordlist through resub will fallback to 'tiny'")
+		resubWordlistMode = "tiny"
+	}
+
+	if err := s.execute(domain, "-m", resubWordlistMode, "-i", "*"); err != nil {
 		log.Err.Fatalf("error while creating permutations with resub 'shell.Execute': %v", err)
 	}
 

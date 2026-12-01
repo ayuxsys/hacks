@@ -10,21 +10,22 @@ import (
 	"github.com/spf13/pflag"
 )
 
-var cfgDir = must.Eval(os.UserConfigDir())
+var _cfgDir = must.Eval(os.UserConfigDir())
 
 var (
-	stderrLogFile string
-	input         string
-	outputFile    string
-	rateLimit     int
-	cfgPath       = filepath.Join(cfgDir, "subfuzz", "config.toml")
-	resolveOnly   bool
-	resolversURL  string
-	resolversFile = filepath.Join(cfgDir, "puredns", "resolvers.txt")
-	silent        bool
+	stderrLogFile     string
+	input             string
+	outputFile        string
+	rateLimit         int
+	cfgPath           = filepath.Join(_cfgDir, "subfuzz", "config.toml")
+	resolveOnly       bool
+	resolversURL      string
+	resolversFile     = filepath.Join(_cfgDir, "puredns", "resolvers.txt")
+	resubWordlistMode string
+	silent            bool
 )
 
-func init() {
+func parseFlags() {
 	pflag.StringVar(&stderrLogFile, "stderr", "",
 		"log stderr of commands executed to file (default = stderr of subfuzz; use -s flag to discard)")
 	pflag.StringVarP(&input, "input", "i", "",
@@ -33,6 +34,8 @@ func init() {
 		"path to the toml config file to use")
 	pflag.StringVarP(&outputFile, "output", "o", "",
 		"path to the output file to write fuzzed subs into")
+	pflag.StringVar(&resubWordlistMode, "rw", resubWordlistMode,
+		"wordlist mode to use for resub while creating perms (see resub -h)")
 	pflag.IntVarP(&rateLimit, "rl", "l", 500,
 		"limit total dns queries per second (0 = unlimited)")
 	pflag.StringVarP(&resolversURL, "resolvers-url", "u", resolversURL,

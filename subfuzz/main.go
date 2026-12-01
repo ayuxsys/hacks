@@ -18,10 +18,7 @@ func main() {
 	if err != nil {
 		log.Warn.Printf("failed to load config: %v", err)
 	}
-
-	if resolversURL == "" {
-		resolversURL = cfg.App.ResolverURL
-	}
+	applyCfgDefault(cfg)
 
 	if input == "pg" {
 		scanDatabase(cfg)
@@ -36,6 +33,15 @@ func main() {
 	}
 	if err := subfuzz(inputSubs, outputFile); err != nil {
 		log.Err.Fatalf("'subfuzz': %v", err)
+	}
+}
+
+func applyCfgDefault(cfg Config) {
+	if resolversURL == "" {
+		resolversURL = cfg.App.ResolverURL
+	}
+	if resubWordlistMode == "" {
+		resubWordlistMode = cfg.App.ResubWD
 	}
 }
 

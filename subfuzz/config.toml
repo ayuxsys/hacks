@@ -1,6 +1,7 @@
 [app]
 alterx=true
 resub=true
+resub_wordlist="medium"
 resolver_url=""
 
 [database]

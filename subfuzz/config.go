@@ -12,6 +12,7 @@ type Config struct {
 type AppConfig struct {
 	Alterx      bool   `toml:"alterx"`
 	Resub       bool   `toml:"resub"`
+	ResubWD     string `toml:"resub_wordlist"`
 	ResolverURL string `toml:"resolver_url"`
 }
 
