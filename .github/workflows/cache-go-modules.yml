@@ -1,0 +1,21 @@
+name: Warm Go Module Cache
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: read
+
+jobs:
+  warm-cache:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          TAG=$(echo "$TAG" | sed 's|/|@|')
+          go mod download github.com/ayuxsys/hacks/"$TAG"
