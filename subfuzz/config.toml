@@ -1,0 +1,7 @@
+[app]
+alterx=true
+resub=true
+resolver_url=""
+
+[database]
+url="postgresql://"

@@ -1,9 +1,6 @@
 package main
 
 import (
-	"crypto/rand"
-	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/ayuxsys/hacks/subfind/model"
@@ -20,10 +17,10 @@ type DatabaseConnection struct {
 	*gorm.DB
 }
 
-func scanDatabase() {
+func scanDatabase(cfg Config) {
 	log.Info.Println("scanning postgres database")
 
-	conn := ConnnectDB(os.Getenv("DB_URL"))
+	conn := ConnnectDB(cfg.Database.URL)
 	must.Panic(conn.AutoMigrate(&sfModel.SubFuzz{}))
 
 	log.Info.Println("fetching subfind table for total domains count")
@@ -38,32 +35,43 @@ func scanDatabase() {
 	for id := 1; id <= int(totalDomainsCount); id++ {
 		log.Info.Println("fetching domain id from subfind table", id)
 
+		// select passive subs from subfind
 		var subFind model.SubFind
 		if err := conn.Select("*").Where("id=(?)", id).First(&subFind).Error; err != nil {
 			log.Err.Printf("error fetching domain. id=%d: %v", id, err)
 			continue
 		}
+		log.Info.Printf("scanning domain %q subs=%d", subFind.Domain, len(subFind.Subs))
 
-		log.Info.Printf("fuzzing domain %q subs=%d", subFind.Domain, len(subFind.Subs))
+		// create list of permutated hosts to resolve
+		var permsHosts []string
+		if cfg.App.Alterx {
+			permsHosts = append(permsHosts, runAlterx(subFind.Subs)...)
+		}
+		if cfg.App.Resub {
+			permsHosts = append(permsHosts, runResub(subFind.Domain)...)
+		}
 
-		out := filepath.Join(os.TempDir(), rand.Text())
-		defer must.Panic(os.Remove(out))
+		// create a temporary file for saving pureDNS output (todo: useless capture stdout instead)
+		pureDNSOut, cleanup := file.TempFilePath()
+		defer cleanup()
 
-		if err := subfuzz(subFind.Subs, out); err != nil {
-			log.Err.Printf("'subfuzz': %v", err)
+		// resolve permutated hosts using puredns
+		if err := runPureDNS(permsHosts, pureDNSOut); err != nil {
+			log.Err.Printf("'runPureDNS': %v", err)
 			continue
 		}
 
-		fuzzedSubs := file.MustPathToSlice(out)
-		log.Info.Printf("fuzzed_subs=%d, domain=%q", len(fuzzedSubs), subFind.Domain)
+		resolvedSubs := file.MustPathToSlice(pureDNSOut)
+		log.Info.Printf("fuzzed_subs=%d, domain=%q", len(resolvedSubs), subFind.Domain)
 
-		if len(fuzzedSubs) == 0 {
+		if len(resolvedSubs) == 0 {
 			log.Warn.Println("no subdomains found :(")
 		}
 
 		err := conn.Save(&sfModel.SubFuzz{
 			Domain: subFind.Domain,
-			Subs:   strings.Join(fuzzedSubs, "\n"),
+			Subs:   strings.Join(resolvedSubs, "\n"),
 			Tag:    subFind.Tag,
 		}).Error
 
@@ -72,12 +80,20 @@ func scanDatabase() {
 			continue
 		}
 
-		log.OK.Printf("saved domain=%q, subs=%d to table subfuzz", subFind.Domain, len(fuzzedSubs))
+		log.OK.Printf("saved domain=%q, subs=%d to table subfuzz", subFind.Domain, len(resolvedSubs))
 	}
 }
 
 func ConnnectDB(dsn string) *DatabaseConnection {
-	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{Logger: logger.Default.LogMode(logger.Warn)})
+	var mode logger.LogLevel
+	switch {
+	case silent:
+		mode = logger.Silent
+	default:
+		mode = logger.Warn
+	}
+
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{Logger: logger.Default.LogMode(mode)})
 	if err != nil {
 		log.Err.Fatal(err)
 	}

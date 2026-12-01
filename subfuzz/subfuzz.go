@@ -1,8 +1,8 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
-	"io"
 	"os"
 	"strconv"
 	"strings"
@@ -21,33 +21,33 @@ func subfuzz(subs []string, outputFile string) error {
 	}
 
 	if resolveOnly {
-		file, cleanup := file.TempFilePath()
-		defer cleanup()
-
-		strSubs := strings.Join(subs, "\n")
-		must.Panic(os.WriteFile(file, []byte(strSubs), 0644))
-
-		return runPureDNS(file, outputFile)
+		return runPureDNS(subs, outputFile)
 	}
 
 	return runPureDNS(runAlterx(subs), outputFile)
 }
 
-func runPureDNS(hostsToResolve string, outputFile string) error {
-	if err := setupResolver(); err != nil {
+func runPureDNS(hostsToResolve []string, outputFile string) error {
+	log.Info.Printf("resolving %d hosts using puredns", len(hostsToResolve))
+	file, cleanup := file.TempFilePath()
+	defer cleanup()
+
+	strSubs := strings.Join(hostsToResolve, "\n")
+	must.Panic(os.WriteFile(file, []byte(strSubs), 0644))
+
+	if err := setupResolver(resolversURL); err != nil {
 		return fmt.Errorf("error while fetching resolver: %v", err)
 	}
 
 	shell := shell{name: "puredns", stdout: os.Stdout}
 
 	args := []string{
-		"resolve", hostsToResolve,
+		"resolve", file,
 		"-r", resolversFile,
 		"-l", strconv.Itoa(rateLimit),
 		"-w", outputFile,
 	}
 
-	log.Info.Printf("resolving %q using PureDNS", hostsToResolve)
 	if err := shell.execute(args...); err != nil {
 		return fmt.Errorf("'shell.execute': %v", err)
 	}
@@ -55,15 +55,28 @@ func runPureDNS(hostsToResolve string, outputFile string) error {
 	return nil
 }
 
-func runAlterx(subs []string) (outputPath string) {
-	s := shell{name: "alterx", stdin: strings.Join(subs, "\n"), stdout: io.Discard}
-	altxFile := must.Eval(os.CreateTemp("", "alterx-*.txt"))
-	altxFile.Close()
-	defer must.Warn(os.Remove(altxFile.Name()))
+// runAlterx runs alterx to create permutations on the provided subdomains
+func runAlterx(subs []string) []string {
+	var stdout bytes.Buffer
 
-	if err := s.execute("-o", altxFile.Name()); err != nil {
+	s := shell{name: "alterx", stdin: strings.Join(subs, "\n"), stdout: &stdout}
+
+	if err := s.execute(); err != nil {
 		log.Err.Fatalf("error while creating permutations with alterx 'shell.Execute': %v", err)
 	}
 
-	return altxFile.Name()
+	return strings.Split(stdout.String(), "\n")
+}
+
+// runResub creates permutations on a single domain it uses the wordlist mode as tiny
+func runResub(domain string) []string {
+	var stdout bytes.Buffer
+
+	s := shell{name: "resub", stdout: &stdout}
+
+	if err := s.execute(domain, "-m", "tiny", "-i", "*"); err != nil {
+		log.Err.Fatalf("error while creating permutations with resub 'shell.Execute': %v", err)
+	}
+
+	return strings.Split(stdout.String(), "\n")
 }

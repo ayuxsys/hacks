@@ -1,7 +1,7 @@
+github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
+github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
 github.com/ayuxsys/hacks/subfind v0.1.2 h1:bVZ9KkUMkHkQDjlmyTMuCkhZ5J5XmW7l5OPVNajTFqI=
 github.com/ayuxsys/hacks/subfind v0.1.2/go.mod h1:Ru8o60vQW0usagopPOugvkab/0H6fFa83PD7dSIGXfM=
-github.com/ayuxsys/pkg v0.1.6 h1:JlqFhTDYPvVUW3lh8grktF3v0vBOKk1f+m4M46Zukyk=
-github.com/ayuxsys/pkg v0.1.6/go.mod h1:c3BxLsET887tp7Sr1MUV1kYF0KHYUjhC8BNE8lWmxp4=
 github.com/ayuxsys/pkg v0.1.7 h1:AuJSQTx4w9VoRp41MPs88gnaO/CFieVuFyGrxzltY5U=
 github.com/ayuxsys/pkg v0.1.7/go.mod h1:c3BxLsET887tp7Sr1MUV1kYF0KHYUjhC8BNE8lWmxp4=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
@@ -19,8 +19,6 @@ github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD
 github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
 github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
-github.com/joho/godotenv v1.5.1 h1:7eLL/+HRGLY0ldzfGMeQkb7vMd0as4CfYvUVzLqw0N0=
-github.com/joho/godotenv v1.5.1/go.mod h1:f4LDr5Voq0i2e/R5DDNOoa2zzDfwtkZa6DnEwAbqwq4=
 github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
 github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
 github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=

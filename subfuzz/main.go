@@ -13,8 +13,18 @@ import (
 
 func main() {
 	preRunMain()
+
+	cfg, err := Load(cfgPath)
+	if err != nil {
+		log.Warn.Printf("failed to load config: %v", err)
+	}
+
+	if resolversURL == "" {
+		resolversURL = cfg.App.ResolverURL
+	}
+
 	if input == "pg" {
-		scanDatabase()
+		scanDatabase(cfg)
 		return
 	}
 
