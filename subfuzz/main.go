@@ -12,6 +12,7 @@ import (
 )
 
 func main() {
+	parseFlags()
 	preRunMain()
 
 	cfg, err := Load(cfgPath)
