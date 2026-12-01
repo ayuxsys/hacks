@@ -8,3 +8,7 @@ type SubFuzz struct {
 	Subs   string // seperated by newline ("\n")
 	Tag    string
 }
+
+func (SubFuzz) TableName() string {
+	return "subfuzz"
+}
