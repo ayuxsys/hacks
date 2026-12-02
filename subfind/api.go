@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/ayuxsys/hacks/subfind/model"
+	"github.com/ayuxsys/hacks/subfind/pkg/subfind"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
@@ -27,7 +27,7 @@ func fetchSubs(c *gin.Context) {
 	domain := c.Query("domain")
 	id := c.Query("id")
 
-	var subFind model.SubFind
+	var subFind subfind.Model
 	if id != "" {
 		if err := databaseConn.Select("domain", "subs", "tag").Where("id=(?)", id).First(&subFind).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -54,7 +54,7 @@ func fetchSubs(c *gin.Context) {
 }
 
 func fetchTotalDomains(c *gin.Context) {
-	var data []model.SubFind
+	var data []subfind.Model
 	if err := databaseConn.Select("domain", "id", "tag").Find(&data).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			c.JSON(http.StatusNotFound, gin.H{"error": "record not found"})
@@ -86,7 +86,7 @@ func fetchTotalDomains(c *gin.Context) {
 
 func totalDomainsCount(c *gin.Context) {
 	var count int64
-	if err := databaseConn.Model(&model.SubFind{}).Count(&count).Error; err != nil {
+	if err := databaseConn.Model(&subfind.Model{}).Count(&count).Error; err != nil {
 		writeServerError(c)
 		errL.Print(err)
 		return

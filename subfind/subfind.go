@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ayuxsys/hacks/subfind/model"
+	"github.com/ayuxsys/hacks/subfind/pkg/subfind"
 )
 
 type Result struct {
@@ -14,10 +14,9 @@ type Result struct {
 
 // findSubdomain runs all the subdomain enumerator tools on the given domain
 func findSubdomain(wc string) error {
-	wc = cleanWC(wc)
 	infoL.Println("enumerating subdomains for", wc)
 
-	domain := normalizeWC(wc)
+	domain := normalizeWC(cleanWC(wc))
 
 	var subs []string
 
@@ -39,24 +38,18 @@ func findSubdomain(wc string) error {
 	}
 	okL.Printf("found total %d subdomains for domain %q", len(subs), domain)
 
-	for _, s := range subs {
-		fmt.Println(s)
+	if databaseConn == nil {
+		for _, s := range subs {
+			fmt.Println(s)
+		}
 	}
 
-	// infoL.Println("filtering subdomains")
-	// var filteredSubs []string
-	// re := regexp.MustCompile(createRegex(wc))
-	// for _, s := range subs {
-	// 	if re.MatchString(s) {
-	// 		filteredSubs = append(filteredSubs, s)
-	// 	}
-	// }
-
 	if databaseConn != nil {
-		subfinder := &model.SubFind{
-			Domain: wc,
-			Subs:   subs,
-			Tag:    tag,
+		subfinder := &subfind.Model{
+			WildCard: wc,
+			Domain:   domain,
+			Subs:     subs,
+			Tag:      tag,
 		}
 		if err := databaseConn.Create(subfinder).Error; err != nil {
 			errL.Fatal(err)
