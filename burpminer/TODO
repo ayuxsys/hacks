@@ -1,0 +1,2 @@
+- [ ] option to write `.map` files
+    - leave it to the caller (burpsuite xml) to load the map files instead of requesting it again
