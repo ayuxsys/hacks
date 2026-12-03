@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -10,6 +11,10 @@ import (
 	"github.com/ayuxsys/pkg/file"
 	"github.com/ayuxsys/pkg/log"
 	"github.com/ayuxsys/pkg/must"
+)
+
+var (
+	ErrFetchResolver = errors.New("error while fetching resolver")
 )
 
 // subFuzz creates permuations from the provided subdomains using alterx if resolveOnly is false
@@ -36,7 +41,7 @@ func runPureDNS(hostsToResolve []string, outputFile string) error {
 	must.Panic(os.WriteFile(file, []byte(strSubs), 0644))
 
 	if err := setupResolver(resolversURL); err != nil {
-		return fmt.Errorf("error while fetching resolver: %v", err)
+		return fmt.Errorf("%w: %v", ErrFetchResolver, err)
 	}
 
 	shell := shell{name: "puredns", stdout: os.Stdout}
