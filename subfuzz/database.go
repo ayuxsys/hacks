@@ -4,11 +4,10 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
-	"strings"
 	"syscall"
 
-	"github.com/ayuxsys/hacks/subfind/model"
-	sfModel "github.com/ayuxsys/hacks/subfuzz/pkg/model"
+	"github.com/ayuxsys/hacks/subfind/pkg/subfind"
+	"github.com/ayuxsys/hacks/subfuzz/pkg/subfuzz"
 	"github.com/ayuxsys/pkg/file"
 	"github.com/ayuxsys/pkg/log"
 	"github.com/ayuxsys/pkg/must"
@@ -51,12 +50,12 @@ func scanDatabase(cfg Config) {
 	log.Info.Println("scanning postgres database")
 
 	conn := ConnnectDB(cfg.Database.URL)
-	must.Panic(conn.AutoMigrate(&sfModel.SubFuzz{}))
+	must.Panic(conn.AutoMigrate(&subfuzz.Model{}))
 
 	log.Info.Println("fetching subfind table for total domains count")
 
 	var totalDomainsCount int64
-	if err := conn.Model(&model.SubFind{}).Count(&totalDomainsCount).Error; err != nil {
+	if err := conn.Model(&subfind.Model{}).Count(&totalDomainsCount).Error; err != nil {
 		log.Err.Fatal(err)
 	}
 
@@ -96,7 +95,7 @@ func scanDatabase(cfg Config) {
 		log.Info.Println("fetching domain id from subfind table", id)
 
 		// select passive subs from subfind
-		var subFind model.SubFind
+		var subFind subfind.Model
 		if err := conn.Select("*").Where("id=(?)", id).First(&subFind).Error; err != nil {
 			log.Err.Printf("error fetching domain. id=%d: %v", id, err)
 			continue
@@ -129,10 +128,11 @@ func scanDatabase(cfg Config) {
 			log.Warn.Println("no subdomains found :(")
 		}
 
-		err := conn.Save(&sfModel.SubFuzz{
-			Domain: subFind.Domain,
-			Subs:   strings.Join(resolvedSubs, "\n"),
-			Tag:    subFind.Tag,
+		err := conn.Save(&subfuzz.Model{
+			WildCard: subFind.WildCard,
+			Domain:   subFind.Domain,
+			Subs:     resolvedSubs,
+			Tag:      subFind.Tag,
 		}).Error
 
 		if err != nil {

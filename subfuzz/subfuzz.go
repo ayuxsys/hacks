@@ -12,10 +12,10 @@ import (
 	"github.com/ayuxsys/pkg/must"
 )
 
-// subfuzz creates permuations from the provided subdomains using alterx if resolveOnly is false
+// subFuzz creates permuations from the provided subdomains using alterx if resolveOnly is false
 // it then resolves the subdomains using puredns
 // if outputFile is empty it outputs to stdout instead
-func subfuzz(subs []string, outputFile string) error {
+func subFuzz(subs []string, outputFile string) error {
 	if len(subs) == 0 {
 		return nil
 	}

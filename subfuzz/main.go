@@ -32,7 +32,7 @@ func main() {
 	} else if input != "" {
 		inputSubs = file.MustPathToSlice(input)
 	}
-	if err := subfuzz(inputSubs, outputFile); err != nil {
+	if err := subFuzz(inputSubs, outputFile); err != nil {
 		log.Err.Fatalf("'subfuzz': %v", err)
 	}
 }
