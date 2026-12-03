@@ -1,7 +1,6 @@
 ## usage
 
-dump all javascript to a folder
+dependencies
 
-```console
-burpminer -x burp.xml js -w "js"
-```
+- [webcrack](https://github.com/j4k0xb/webcrack)
+- [prettier](https://github.com/prettier/prettier)
