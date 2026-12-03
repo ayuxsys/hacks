@@ -72,6 +72,6 @@ func main() {
 		panic(err)
 	}
 	
-	fmt.Println(body)
+	fmt.Println(string(body))
 }
 ```
