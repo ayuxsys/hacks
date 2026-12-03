@@ -1,17 +1,26 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 
+	"github.com/ayuxsys/pkg/must"
 	"github.com/joho/godotenv"
 )
 
+var (
+	defaultCfg = filepath.Join(must.Eval(os.UserConfigDir()), "gitfetch", ".env")
+)
+
 func main() {
-	if err := godotenv.Load(); err != nil {
+	envfile := flag.String("e", defaultCfg, "path to the .env file containing your github token")
+	flag.Parse()
+	if err := godotenv.Load(*envfile); err != nil {
 		panic(err)
 	}
 	token := os.Getenv("GH_TOKEN")
