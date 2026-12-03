@@ -129,10 +129,11 @@ func scanDatabase(cfg Config) {
 		}
 
 		err := conn.Save(&subfuzz.Model{
-			WildCard: subFind.WildCard,
-			Domain:   subFind.Domain,
-			Subs:     resolvedSubs,
-			Tag:      subFind.Tag,
+			SubFindID: subFind.ID,
+			WildCard:  subFind.WildCard,
+			Domain:    subFind.Domain,
+			Subs:      resolvedSubs,
+			Tag:       subFind.Tag,
 		}).Error
 
 		if err != nil {

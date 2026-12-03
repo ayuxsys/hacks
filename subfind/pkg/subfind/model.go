@@ -1,7 +1,7 @@
 package subfind
 
 type Model struct {
-	ID       int
+	ID       int      `json:"id"`
 	WildCard string   `json:"wildcard"`
 	Domain   string   `json:"domain"`
 	Subs     []string `gorm:"serializer:json;type:jsonb" json:"subs"`
