@@ -1,4 +1,4 @@
-module gitfetch
+module github.com/ayuxsys/hacks/gitfetch
 
 go 1.26.2
 
