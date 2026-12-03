@@ -49,9 +49,10 @@ using as a package:
 package main
 
 import (
+	"fmt"
 	"io"
 	"net/http"
-	"github.com/ayuxsys/hacks/concurl/pkg/concurl"
+	"github.com/ayuxsys/hacks/concurl/pkg/concurl" // go get "github.com/ayuxsys/hacks/cocurl"
 )
 
 func main() {
