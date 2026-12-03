@@ -1,6 +1,6 @@
 # concurl
 
-https://github.com/tomnomnom/hacks/tree/master/concurl but with TLS spoofing
+like https://github.com/tomnomnom/hacks/tree/master/concurl but with TLS spoofing using [curl-impersonate](https://github.com/lexiforest/curl-impersonate/releases)
 
 ```console
 $ echo -e "https://example.com\nhttps://go.dev\nhttps://tls.browserleaks.com/json"
@@ -40,5 +40,37 @@ date: Thu, 19 Nov 2026 02:29:28 GMT
   "ja3n_text": "771,4865-4866-4867-49196-49195-52393-49200-49199-52392-49162-49161-49172-49171-157-156-53-47-49160-49170-10,0-5-10-11-13-16-18-21-23-27-43-45-51-65281,29-23-24-25,0",
   "akamai_hash": "c52879e43202aeb92740be6e8c86ea96",
   "akamai_text": "2:0;3:100;4:2097152;9:1|10420225|0|m,s,a,p"
+}
+```
+
+using as a package:
+
+```go
+package main
+
+import (
+	"io"
+	"net/http"
+	"github.com/ayuxsys/hacks/concurl/pkg/concurl"
+)
+
+func main() {
+	client := &concurl.Client{
+		Timeout: 10,
+		Header:  http.Header{},
+	}
+	
+	resp, err := client.Get("https://example.com")
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		panic(err)
+	}
+	
+	fmt.Println(body)
 }
 ```
