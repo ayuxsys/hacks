@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="600"
+     height="440"
+     viewBox="0 0 600 440">
+
+  <rect width="600" height="440" fill="#f4f6fa"/>
+
+  <rect x="55" y="35" width="490" height="370"
+        rx="16" fill="#ffffff"/>
+
+  <circle cx="95" cy="88" r="22" fill="#dbeafe"/>
+
+  <path d="M95 74 L108 80 V91
+           C108 100 102 106 95 110
+           C88 106 82 100 82 91 V80 Z"
+        fill="#2563eb"/>
+
+  <text x="130" y="96"
+        font-family="Arial, sans-serif"
+        font-size="23"
+        font-weight="bold"
+        fill="#202938">
+    ACME SECURITY
+  </text>
+
+  <line x1="80" y1="130" x2="520" y2="130"
+        stroke="#e5e7eb"/>
+
+  <text x="90" y="180"
+        font-family="Arial, sans-serif"
+        font-size="27"
+        font-weight="bold"
+        fill="#202938">
+    Verify your account
+  </text>
+
+  <text x="90" y="220"
+        font-family="Arial, sans-serif"
+        font-size="16"
+        fill="#475569">
+    Your session requires additional verification
+  </text>
+
+  <text x="90" y="245"
+        font-family="Arial, sans-serif"
+        font-size="16"
+        fill="#475569">
+    before you can continue.
+  </text>
+
+  <rect x="85" y="275" width="430" height="100"
+        rx="10" fill="#eff6ff"/>
+
+  <text x="110" y="305"
+        font-family="Arial, sans-serif"
+        font-size="15"
+        font-weight="bold"
+        fill="#1d4ed8">
+    Verification instructions
+  </text>
+
+  <text x="110" y="335"
+        font-family="Arial, sans-serif"
+        font-size="14"
+        fill="#334155">
+    Please visit the following address:
+  </text>
+
+  <text x="110" y="357"
+        font-family="Arial, sans-serif"
+        font-size="19"
+        font-weight="bold"
+        fill="#2563eb">
+    https://evil.com
+  </text>
+
+  <text x="300" y="393"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="11"
+        fill="#64748b">
+    Illustrative security-awareness mockup
+  </text>
+
+</svg>
