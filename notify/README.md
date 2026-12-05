@@ -5,9 +5,11 @@ install: `go install github.com/ayuxsys/hacks/notify@latest`
 ```console
 $ notify -h
 Usage: notify [flags]
-  -c, --config string   path to the config file to use (default "C:\\Users\\ayux\\AppData\\Roaming\\notify/config.yaml")
-  -f, --file string     path to the file to send as msg
-  -m, --msg string      short msg to send (len < 4096)
+  -c, --config string     path to the config file to use (default "/home/ayux/.config/notify/config.yaml")
+  -f, --file string       path to the file to send as msg
+  -i, --interval string   time duration interval at which keep sending the message (e.g. 1m,1s,1h)
+  -m, --msg string        short msg to send (len < 4096)
+╭─ayux at DESKTOP-DLRE4OP in /mnt/c/Users/ayux/ayux/hacks/no
 ```
 
 config:
