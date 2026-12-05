@@ -3,6 +3,7 @@ package main
 import (
 	"io"
 	"os"
+	"time"
 
 	"github.com/ayuxsys/hacks/notify/config"
 	"github.com/ayuxsys/hacks/notify/log"
@@ -24,6 +25,16 @@ func (c *cmdi) Run() {
 	notify := notifier.New(config.Load(c.cfgFile))
 	notify.File = c.notify.file
 	notify.Msg = c.deferMsg()
+
+	if c.notify.interval != "" {
+		duration := must.Eval(time.ParseDuration(c.notify.interval))
+		for {
+			if err := notify.Telegram(); err != nil {
+				log.Error.Fatal(err)
+			}
+			time.Sleep(duration)
+		}
+	}
 
 	if err := notify.Telegram(); err != nil {
 		log.Error.Fatal(err)
