@@ -9,7 +9,6 @@ Usage: notify [flags]
   -f, --file string       path to the file to send as msg
   -i, --interval string   time duration interval at which keep sending the message (e.g. 1m,1s,1h)
   -m, --msg string        short msg to send (len < 4096)
-╭─ayux at DESKTOP-DLRE4OP in /mnt/c/Users/ayux/ayux/hacks/no
 ```
 
 config:
