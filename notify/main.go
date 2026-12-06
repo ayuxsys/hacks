@@ -40,7 +40,13 @@ func (c *cmdi) execute(work func() error) {
 		duration := must.Eval(time.ParseDuration(c.notify.interval))
 		for {
 			if err := work(); err != nil {
-				log.Error.Fatal(err)
+				switch err {
+				case notifier.GitError:
+					log.Error.Println(err)
+					continue
+				default:
+					log.Error.Fatal(err)
+				}
 			}
 			time.Sleep(duration)
 		}
