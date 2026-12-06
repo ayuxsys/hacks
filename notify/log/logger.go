@@ -8,6 +8,6 @@ import (
 )
 
 var (
-	Info  = log.New(os.Stderr, color.CyanString("[info] "), log.Ltime)
-	Error = log.New(os.Stderr, color.RedString("[error] "), log.Ltime)
+	Info  = log.New(os.Stderr, color.CyanString("[info] "), 0)
+	Error = log.New(os.Stderr, color.RedString("[error] "), log.Ltime|log.Lshortfile)
 )

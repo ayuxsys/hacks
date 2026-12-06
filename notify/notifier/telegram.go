@@ -27,19 +27,21 @@ func (n *Notify) Telegram() error {
 		}
 	}
 
-	if n.File != "" {
-		data, err := os.ReadFile(n.File)
-		if err != nil {
-			return fmt.Errorf("read msg file 'os.ReadFile': %w", err)
-		}
-		doc := tgbotapi.NewDocument(cfg.ChatID,
-			tgbotapi.FileBytes{
-				Name:  filepath.Base(n.File),
-				Bytes: data,
-			})
-		_, err = bot.Send(doc)
-		if err != nil {
-			return fmt.Errorf("send file 'bot.Send': %w", err)
+	if len(n.Files) != 0 {
+		for _, f := range n.Files {
+			data, err := os.ReadFile(f)
+			if err != nil {
+				return fmt.Errorf("read msg file 'os.ReadFile': %w", err)
+			}
+			doc := tgbotapi.NewDocument(cfg.ChatID,
+				tgbotapi.FileBytes{
+					Name:  filepath.Base(f),
+					Bytes: data,
+				})
+			_, err = bot.Send(doc)
+			if err != nil {
+				return fmt.Errorf("send file 'bot.Send': %w", err)
+			}
 		}
 	}
 

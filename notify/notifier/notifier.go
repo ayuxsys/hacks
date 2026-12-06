@@ -3,9 +3,9 @@ package notifier
 import "github.com/ayuxsys/hacks/notify/config"
 
 type Notify struct {
-	Cfg  config.Config
-	File string
-	Msg  string
+	Cfg   config.Config
+	Files []string
+	Msg   string
 }
 
 func New(cfg config.Config) *Notify {
