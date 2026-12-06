@@ -16,7 +16,18 @@ config:
 ```yaml
 notify:
   telegram:
-    enabled: true
+    enabled: false
     bot_token: ""
     chat_id: 0
+
+  git:
+    remote: "" # upstream remote alias
+
+    commit:
+      author: ""
+      email: ""
+
+    basic_auth:
+      username: ""
+      password: "" # password or token
 ```
