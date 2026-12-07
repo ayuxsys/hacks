@@ -33,7 +33,7 @@ func (n *Notify) PushGit() error {
 	}
 
 	if err := gitAdd(n.Files...); err != nil {
-		return fmt.Errorf("'gitAdd': %v", err)
+		return fmt.Errorf("'gitAdd': %w", err)
 	}
 
 	if n.Msg == "" {
@@ -41,7 +41,7 @@ func (n *Notify) PushGit() error {
 	}
 
 	if err := execGit("commit", "-m", n.Msg); err != nil {
-		return fmt.Errorf("commit error: %v", err)
+		return fmt.Errorf("commit error: %w", err)
 	}
 
 	return execGit("push")
