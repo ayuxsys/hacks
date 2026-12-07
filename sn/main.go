@@ -4,8 +4,9 @@ import (
 	"bufio"
 	"flag"
 	"os"
-	"sn/log"
-	"sn/scope"
+
+	"github.com/ayuxsys/hacks/sn/log"
+	"github.com/ayuxsys/hacks/sn/scope"
 )
 
 func main() {

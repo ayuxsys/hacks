@@ -3,9 +3,11 @@ package scope
 import (
 	"encoding/json"
 	"net/url"
-	"sn/log"
-	"sn/utils/must"
 	"strings"
+
+	"github.com/ayuxsys/hacks/sn/utils/must"
+
+	"github.com/ayuxsys/hacks/sn/log"
 )
 
 func detectTypeWithHttpPrefix(value string) {

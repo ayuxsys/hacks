@@ -3,8 +3,9 @@ package scope
 import (
 	"encoding/json"
 	"net/netip"
-	"sn/log"
-	"sn/utils/must"
+
+	"github.com/ayuxsys/hacks/sn/log"
+	"github.com/ayuxsys/hacks/sn/utils/must"
 )
 
 func detectIpType(v string) bool {

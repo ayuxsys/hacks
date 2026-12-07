@@ -2,9 +2,10 @@ package scope
 
 import (
 	"encoding/json"
-	"sn/log"
-	"sn/utils/must"
 	"strings"
+
+	"github.com/ayuxsys/hacks/sn/log"
+	"github.com/ayuxsys/hacks/sn/utils/must"
 )
 
 func Detect(value string) {

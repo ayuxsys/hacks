@@ -1,4 +1,4 @@
-module sn
+module github.com/ayuxsys/hacks/sn
 
 go 1.26.2
 
