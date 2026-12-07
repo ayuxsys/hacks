@@ -48,6 +48,7 @@ func (c *cmdi) execute(work func() error) {
 					log.Error.Fatal(err)
 				}
 			}
+			log.Info.Println("next cycle scheduled after", duration)
 			time.Sleep(duration)
 		}
 	} else {
