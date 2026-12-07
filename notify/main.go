@@ -36,25 +36,24 @@ func (c *cmdi) Run() {
 }
 
 func (c *cmdi) execute(work func() error) {
-	if c.notify.interval != "" {
-		duration := must.Eval(time.ParseDuration(c.notify.interval))
-		for {
-			if err := work(); err != nil {
-				switch err {
-				case notifier.GitError:
-					log.Error.Println(err)
-					continue
-				default:
-					log.Error.Fatal(err)
-				}
-			}
-			log.Info.Println("next cycle scheduled after", duration)
-			time.Sleep(duration)
-		}
-	} else {
+	if c.notify.interval == "" {
 		if err := work(); err != nil {
 			log.Error.Fatal(err)
 		}
+		return
+	}
+
+	duration := must.Eval(time.ParseDuration(c.notify.interval))
+
+	for {
+		if err := work(); err != nil && err != notifier.GitError {
+			log.Error.Fatal(err)
+		} else if err != nil {
+			log.Error.Println(err)
+		}
+
+		log.Info.Println("next cycle scheduled after", duration)
+		time.Sleep(duration)
 	}
 }
 
