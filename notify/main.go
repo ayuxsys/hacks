@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"io"
 	"os"
 	"strings"
@@ -46,7 +47,7 @@ func (c *cmdi) execute(work func() error) {
 	duration := must.Eval(time.ParseDuration(c.notify.interval))
 
 	for {
-		if err := work(); err != nil && err != notifier.GitError {
+		if err := work(); err != nil && !errors.Is(err, notifier.GitError) {
 			log.Error.Fatal(err)
 		} else if err != nil {
 			log.Error.Println(err)

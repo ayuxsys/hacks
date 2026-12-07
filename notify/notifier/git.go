@@ -41,7 +41,7 @@ func (n *Notify) PushGit() error {
 	}
 
 	if err := execGit("commit", "-m", n.Msg); err != nil {
-		return fmt.Errorf("commit error: %w", err)
+		return fmt.Errorf("commit: %w", err)
 	}
 
 	return execGit("push")
