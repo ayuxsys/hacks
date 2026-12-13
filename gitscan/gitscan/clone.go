@@ -1,4 +1,4 @@
-package main
+package gitscan
 
 import (
 	"bytes"
@@ -8,9 +8,9 @@ import (
 	"github.com/ayuxsys/pkg/shell"
 )
 
-// clone clones a git repository from it's repoURL
+// Clone clones a git repository from it's repoURL
 // it spawn git cli using os/exec internally
-func clone(repoURL string, outputPath string) error {
+func Clone(repoURL string, outputPath string) error {
 	if repoURL == "" {
 		return nil
 	}
