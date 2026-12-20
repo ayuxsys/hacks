@@ -1,4 +1,4 @@
-module githb.com/ayuxsys/hacks/pgpipe
+module github.com/ayuxsys/hacks/pgpipe
 
 go 1.26.8
 
