@@ -21,7 +21,8 @@ func (n *Notify) Telegram() error {
 	}
 
 	if n.Msg != "" {
-		_, err := bot.Send(tgbotapi.NewMessage(cfg.ChatID, n.Msg))
+		msg := tgbotapi.NewMessage(cfg.ChatID, n.Msg)
+		_, err := bot.Send(msg)
 		if err != nil {
 			return fmt.Errorf("send message 'bot.Send': %w", err)
 		}
