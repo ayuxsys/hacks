@@ -21,8 +21,10 @@ func init() {
 
 func main() {
 	var table, column string
+	var forgeinKeyID int
 
 	pflag.StringVarP(&table, "table", "t", "", "table name")
+	pflag.IntVar(&forgeinKeyID, "fid", 0, "forgein key id")
 	pflag.StringVarP(&column, "column", "c", "", "column name")
 
 	pflag.Parse()
@@ -50,6 +52,7 @@ func main() {
 	createTable := fmt.Sprintf(
 		`CREATE TABLE IF NOT EXISTS "%s" (
             id BIGSERIAL PRIMARY KEY,
+            forgein_id INT,
             "%s" TEXT UNIQUE
         )`,
 		table,
@@ -76,7 +79,8 @@ func main() {
 		line := scanner.Text()
 		if line != "" {
 			rows = append(rows, map[string]any{
-				column: line,
+				column:       line,
+				"forgein_id": forgeinKeyID,
 			})
 		}
 	}
