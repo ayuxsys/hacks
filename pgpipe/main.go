@@ -52,7 +52,7 @@ func main() {
 	createTable := fmt.Sprintf(
 		`CREATE TABLE IF NOT EXISTS "%s" (
             id BIGSERIAL PRIMARY KEY,
-            forgein_id INT,
+            fid INT,
             "%s" TEXT UNIQUE
         )`,
 		table,
@@ -79,8 +79,8 @@ func main() {
 		line := scanner.Text()
 		if line != "" {
 			rows = append(rows, map[string]any{
-				column:       line,
-				"forgein_id": forgeinKeyID,
+				column: line,
+				"fid":  forgeinKeyID,
 			})
 		}
 	}
