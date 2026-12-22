@@ -20,12 +20,13 @@ func init() {
 }
 
 func main() {
-	var table, column string
+	var table, column, tags string
 	var forgeinKeyID int
 
 	pflag.StringVarP(&table, "table", "t", "", "table name")
 	pflag.IntVar(&forgeinKeyID, "fid", 0, "forgein key id")
 	pflag.StringVarP(&column, "column", "c", "", "column name")
+	pflag.StringVar(&tags, "tags", "", "comma seperated tags")
 
 	pflag.Parse()
 
@@ -53,7 +54,8 @@ func main() {
 		`CREATE TABLE IF NOT EXISTS "%s" (
             id BIGSERIAL PRIMARY KEY,
             fid INT,
-            "%s" TEXT UNIQUE
+            "%s" TEXT UNIQUE,
+            tags TEXT UNIQUE
         )`,
 		table,
 		column,
@@ -81,6 +83,7 @@ func main() {
 			rows = append(rows, map[string]any{
 				column: line,
 				"fid":  forgeinKeyID,
+				"tags": tags,
 			})
 		}
 	}
