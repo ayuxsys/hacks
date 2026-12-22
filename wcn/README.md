@@ -3,6 +3,9 @@
 ```console
 $ wcn "staging-uat.*.example.com"
 example.com
+
+$ echo "staging-*.uat.*.example.com" | wcn
+example.com
 ```
 
 example usage:

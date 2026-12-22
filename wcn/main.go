@@ -23,7 +23,9 @@ func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	for scanner.Scan() {
 		line := scanner.Text()
-		fmt.Println(normalizeWC(line))
+		if wc := normalizeWC(line); wc != "" {
+			fmt.Println(wc)
+		}
 	}
 
 	if err := scanner.Err(); err != nil {
