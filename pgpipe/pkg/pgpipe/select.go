@@ -12,16 +12,15 @@ type PGPipe struct {
 	Column string
 }
 
-type Data struct {
-	ForgeinKey int      `json:"forgein_key"`
-	Tags       string   `json:"tags"`
-	Results    []string `json:"Results"`
-}
-
 func (p PGPipe) SelectByForgeinKey(id int) ([]string, error) {
 	var res []string
 	err := p.DB.Table(p.Table).Where("fid = ?", id).Pluck(p.Column, &res).Error
 	return res, err
+}
+
+func (p PGPipe) SelectByID(id int) (data map[string]any, err error) {
+	err = p.DB.Table(p.Table).Where("id = ?", id).Find(&data).Error
+	return
 }
 
 func (p PGPipe) MaxForgeinKeyCount() (count int, err error) {
@@ -35,11 +34,13 @@ func (p PGPipe) Count() (count int64, err error) {
 	return
 }
 
-func (p PGPipe) FetchAll() ([]Data, error) {
-	var result []Data
-	err := p.DB.Table(p.Table).Find(result).Error
+func (p PGPipe) SelectAll() ([]map[string]any, error) {
+	var result []map[string]any
+
+	err := p.DB.Table(p.Table).Find(&result).Error
 	if err != nil {
 		return nil, err
 	}
+
 	return result, nil
 }
