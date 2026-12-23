@@ -55,7 +55,7 @@ func main() {
             id BIGSERIAL PRIMARY KEY,
             fid INT,
             "%s" TEXT UNIQUE,
-            tags TEXT UNIQUE
+            tags TEXT
         )`,
 		table,
 		column,
