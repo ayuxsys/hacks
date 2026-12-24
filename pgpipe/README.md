@@ -1,14 +1,24 @@
 # pgpipe
 
 ```console
-> echo "example.com\ntest.org" | go run . --table "subdomains" -c "subs"
+> echo "test" | go run . -c mock_schema.json --fid "1"
 
-2026/12/20 10:43:32 /mnt/c/Users/ayux/Desktop/hacks/pgpipe/main.go:59 SLOW SQL >= 200ms
-[641.387ms] [rows:0] CREATE TABLE IF NOT EXISTS "subdomains" (
-            id BIGSERIAL PRIMARY KEY,
-            "subs" TEXT UNIQUE
+2026/12/24 06:22:26 /mnt/c/Users/ayux/Desktop/hacks/pgpipe/main.go:62 SLOW SQL >= 200ms
+[590.677ms] [rows:0] CREATE TABLE IF NOT EXISTS "test" (
+            "test" TEXT UNIQUE,
+            "test_id" INT,
+            tags TEXT
         )
 
-2026/12/20 10:43:33 /mnt/c/Users/ayux/Desktop/hacks/pgpipe/main.go:86 SLOW SQL >= 200ms
-[1242.732ms] [rows:0] INSERT INTO "subdomains" ("subs") VALUES ('example.com'),('test.org') ON CONFLICT DO NOTHING
+2026/12/24 06:22:28 /mnt/c/Users/ayux/Desktop/hacks/pgpipe/main.go:91 SLOW SQL >= 200ms
+[1157.922ms] [rows:0] INSERT INTO "test" ("tags","test","test_id") VALUES ('','test',1) ON CONFLICT DO NOTHING
+
+> cat mock_schema.json
+{
+  "schema": {
+    "table": "test",
+    "column": "test",
+    "foreign_key": "test_id"
+  }
+}
 ```

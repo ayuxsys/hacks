@@ -5,13 +5,18 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"regexp"
 
+	"github.com/ayuxsys/hacks/pgpipe/pkg/config"
 	"github.com/joho/godotenv"
 	"github.com/spf13/pflag"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
+)
+
+var (
+	forgeinKey = 0
+	tags       string
 )
 
 func init() {
@@ -20,24 +25,17 @@ func init() {
 }
 
 func main() {
-	var table, column, tags string
-	var forgeinKeyID int
-
-	pflag.StringVarP(&table, "table", "t", "", "table name")
-	pflag.IntVar(&forgeinKeyID, "fid", 0, "forgein key id")
-	pflag.StringVarP(&column, "column", "c", "", "column name")
-	pflag.StringVar(&tags, "tags", "", "comma seperated tags")
+	// parse flags and load config
+	cfgPath := pflag.StringP("config", "c", "", "path to the config file to use")
+	pflag.StringVar(&tags, "tags", "", "tags to save (inserted in tags column. use comma seperated tags)")
+	pflag.IntVarP(&forgeinKey, "fid", "k", forgeinKey, "forgein key id (inserted in forgein key column from the provided config)")
 
 	pflag.Parse()
 
-	if table == "" || column == "" {
-		log.Fatal("table or column name is missing")
-	}
+	cfg := config.Load(*cfgPath)
 
-	valid := regexp.MustCompile(`^[a-zA-Z_][a-zA-Z0-9_]*$`)
-
-	if !valid.MatchString(table) || !valid.MatchString(column) {
-		log.Fatal("Invalid table or column name")
+	if err := cfg.Validate(); err != nil {
+		log.Fatalf("failed to validate config=%+v: %v", cfg, err)
 	}
 
 	dsn := os.Getenv("DB_URL")
@@ -52,13 +50,13 @@ func main() {
 
 	createTable := fmt.Sprintf(
 		`CREATE TABLE IF NOT EXISTS "%s" (
-            id BIGSERIAL PRIMARY KEY,
-            fid INT,
             "%s" TEXT UNIQUE,
+            "%s" INT,
             tags TEXT
         )`,
-		table,
-		column,
+		cfg.Table,
+		cfg.Column,
+		cfg.ForeignKeyColumn,
 	)
 
 	if err := db.Exec(createTable).Error; err != nil {
@@ -81,14 +79,14 @@ func main() {
 		line := scanner.Text()
 		if line != "" {
 			rows = append(rows, map[string]any{
-				column: line,
-				"fid":  forgeinKeyID,
-				"tags": tags,
+				cfg.Column:           line,
+				cfg.ForeignKeyColumn: forgeinKey,
+				"tags":               tags,
 			})
 		}
 	}
 
-	err = db.Table(table).Clauses(clause.OnConflict{
+	err = db.Table(cfg.Table).Clauses(clause.OnConflict{
 		DoNothing: true,
 	}).Create(&rows).Error
 

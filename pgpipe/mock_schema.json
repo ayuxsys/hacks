@@ -1,0 +1,7 @@
+{
+  "schema": {
+    "table": "test",
+    "column": "test",
+    "foreign_key": "test_id"
+  }
+}
