@@ -1,6 +1,6 @@
 # pgpipe
 
-```console
+```bash
 > echo "test" | go run . -c mock_schema.json --fid "1"
 
 2026/12/24 06:22:26 /mnt/c/Users/ayux/Desktop/hacks/pgpipe/main.go:62 SLOW SQL >= 200ms
