@@ -54,6 +54,10 @@ func Download(rawURL string, cfg Config, path string) error {
 	}
 	defer resp.Body.Close()
 
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("received non-zero status code: %d", resp.StatusCode)
+	}
+
 	if path == "" {
 		path = getFilename(resp)
 	}
