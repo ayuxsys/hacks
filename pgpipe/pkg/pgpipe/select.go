@@ -17,8 +17,14 @@ func (c Config) SelectByForgeinKey(db *gorm.DB, id int) (resp map[string]any, er
 	return
 }
 
-func (c Config) Count(db *gorm.DB) (count int64, err error) {
-	err = db.Table(c.Table).Count(&count).Error
+func (c Config) Count(db *gorm.DB) (resp map[string]any, err error) {
+	var itms int64
+	err = db.Table(c.Table).Count(&itms).Error
+
+	resp = map[string]any{
+		"count": itms,
+	}
+
 	return
 }
 
