@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"path/filepath"
 
 	"github.com/ayuxsys/pkg/must"
 	"github.com/charmbracelet/bubbles/progress"
@@ -58,8 +57,10 @@ func Download(rawURL string, cfg Config, path string) error {
 		return fmt.Errorf("received non-200 status code: %d", resp.StatusCode)
 	}
 
+	responseFilename := getFilename(resp)
+
 	if path == "" {
-		path = getFilename(resp)
+		path = responseFilename
 	}
 
 	pr := &ProgressReader{
@@ -68,12 +69,20 @@ func Download(rawURL string, cfg Config, path string) error {
 		Progress: progress.New(progress.WithDefaultGradient()),
 	}
 
+	os.Remove(path) // todo
 	file := must.Eval(os.Create(path))
 	defer file.Close()
 
-	fmt.Fprintf(os.Stderr, "\nDownloading %q\n\n", filepath.Base(path))
+	fmt.Fprintf(os.Stderr, "\nDownloading %q\n\n", responseFilename)
 	_, err = io.Copy(file, pr)
-	return err
+
+	if err != nil {
+		return err
+	}
+
+	fmt.Fprintln(os.Stderr, "\n\n✅ Saved to", path)
+
+	return nil
 }
 
 func getFilename(resp *http.Response) string {

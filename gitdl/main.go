@@ -16,6 +16,7 @@ func main() {
 		"path to the config file to load tokens from",
 	)
 	output := pflag.StringP("output", "o", "", "path to the output file (default: same as target asset)")
+	exe := pflag.BoolP("exe", "x", false, "give executable permission to the downloaded file (chmod u+x or 0100)")
 
 	pflag.Parse()
 
@@ -32,5 +33,11 @@ func main() {
 
 	if err := Download(url, cfg, *output); err != nil {
 		panic(err)
+	}
+
+	if *exe {
+		if err := os.Chmod(*output, 0100); err != nil {
+			panic(err)
+		}
 	}
 }
