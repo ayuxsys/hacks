@@ -5,26 +5,25 @@ import (
 	"gorm.io/gorm"
 )
 
-type PGPipe struct {
-	*gorm.DB
-	config.Config
+type Config struct {
+	config.Schema
 }
 
-func (p PGPipe) SelectByForgeinKey(id int) (resp map[string]any, err error) {
-	err = p.DB.Table(p.Schema.Table).
-		Where(p.ForeignKeyColumn+" = ?", id).
+func (c Config) SelectByForgeinKey(db *gorm.DB, id int) (resp map[string]any, err error) {
+	err = db.Table(c.Table).
+		Where(c.ForeignKeyColumn+" = ?", id).
 		Find(&resp).Error
 
 	return
 }
 
-func (p PGPipe) Count() (count int64, err error) {
-	err = p.DB.Table(p.Schema.Table).Count(&count).Error
+func (c Config) Count(db *gorm.DB) (count int64, err error) {
+	err = db.Table(c.Table).Count(&count).Error
 	return
 }
 
-func (p PGPipe) SelectAll() (resp []map[string]any, err error) {
-	err = p.DB.Table(p.Schema.Table).
+func (c Config) SelectAll(db *gorm.DB) (resp []map[string]any, err error) {
+	err = db.Table(c.Table).
 		Find(&resp).Error
 
 	return
