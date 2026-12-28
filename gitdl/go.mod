@@ -1,4 +1,4 @@
-module githb.com/ayuxsys/hacks/gitdl
+module github.com/ayuxsys/hacks/gitdl
 
 go 1.26.8
 
