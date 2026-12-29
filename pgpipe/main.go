@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/ayuxsys/hacks/pgpipe/pkg/config"
+	"github.com/ayuxsys/hacks/pgpipe/pkg/pgpipe"
 	"github.com/joho/godotenv"
 	"github.com/spf13/pflag"
 	"gorm.io/driver/postgres"
@@ -26,16 +26,16 @@ func init() {
 
 func main() {
 	// parse flags and load config
-	cfgPath := pflag.StringP("config", "c", "", "path to the config file to use")
+	schemaPath := pflag.StringP("schema", "s", "", "path to the schema config file to use")
 	pflag.StringVar(&tags, "tags", "", "tags to save (inserted in tags column. use comma seperated tags)")
 	pflag.IntVarP(&forgeinKey, "fid", "k", forgeinKey, "forgein key id (inserted in forgein key column from the provided config)")
 
 	pflag.Parse()
 
-	cfg := config.Load(*cfgPath)
+	schema := pgpipe.LoadSchema(*schemaPath)
 
-	if err := cfg.Validate(); err != nil {
-		log.Fatalf("failed to validate config=%+v: %v", cfg, err)
+	if err := schema.Validate(); err != nil {
+		log.Fatalf("failed to validate config=%+v: %v", schema, err)
 	}
 
 	dsn := os.Getenv("DB_URL")
@@ -54,9 +54,9 @@ func main() {
             "%s" INT,
             tags TEXT
         )`,
-		cfg.Table,
-		cfg.Column,
-		cfg.ForeignKeyColumn,
+		schema.Table,
+		schema.Column,
+		schema.ForeignKeyColumn,
 	)
 
 	if err := db.Exec(createTable).Error; err != nil {
@@ -79,14 +79,14 @@ func main() {
 		line := scanner.Text()
 		if line != "" {
 			rows = append(rows, map[string]any{
-				cfg.Column:           line,
-				cfg.ForeignKeyColumn: forgeinKey,
-				"tags":               tags,
+				schema.Column:           line,
+				schema.ForeignKeyColumn: forgeinKey,
+				"tags":                  tags,
 			})
 		}
 	}
 
-	err = db.Table(cfg.Table).Clauses(clause.OnConflict{
+	err = db.Table(schema.Table).Clauses(clause.OnConflict{
 		DoNothing: true,
 	}).Create(&rows).Error
 

@@ -1,7 +1,5 @@
 {
-  "schema": {
-    "table": "test",
-    "column": "test",
-    "foreign_key": "test_id"
-  }
+  "table": "test",
+  "column": "test",
+  "foreign_key": "test_id"
 }
