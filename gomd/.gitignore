@@ -1,0 +1,4 @@
+tests
+gomd-output
+*.xml
+testdata
