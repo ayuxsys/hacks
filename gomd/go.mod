@@ -1,4 +1,4 @@
-module githb.com/ayuxsys/hacks/gomd
+module github.com/ayuxsys/hacks/gomd
 
 go 1.26.8
 
