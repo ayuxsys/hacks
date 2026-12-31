@@ -9,12 +9,13 @@ install: `go install github.com/ayuxsys/hacks/gomd@latest`
 ```console
 $ gomd -h
 Usage of gomd:
-     --assets-ext string    comma seperated file extension to allow in assets (default "png,svg,jpg,jpeg,webp,gif,ico,avif,bmp,tiff,apng,mp4,webm,mp3,wav,ogg,woff,woff2,ttf,otf,eot,json,xml,txt,pdf")
- -o, --output string        path to the output folder to write html files into or serve webserver (default "gomd-output")
- -p, --port string          target port to start the webserver on (default "8000")
- -s, --serve[=true|false]   start a webserver on the provided port to serve the converted html files
-     --skip string          comma seperated list to directories to skip (default ".git,npm")
- -t, --target string        target folder containing markdown files
+      --assets-ext string     comma seperated file extension to allow in assets (default "png,svg,jpg,jpeg,webp,gif,ico,avif,bmp,tiff,apng,mp4,webm,mp3,wav,ogg,woff,woff2,ttf,otf,eot,json,xml,txt,pdf")
+      --marked[=true|false]   explictly use marked as markdown parser (otherwise used as fallback when github API fails)
+  -o, --output string         path to the output folder to write html files into or serve webserver (default "gomd-output")
+  -p, --port string           target port to start the webserver on (default "8000")
+  -s, --serve[=true|false]    start a webserver on the provided port to serve the converted html files
+      --skip string           comma seperated list to directories to skip (default ".git")
+  -t, --target string         target folder containing markdown files
 
 $ gomd -t AI
 [ok] created directory gomd-output/AI

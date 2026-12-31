@@ -15,7 +15,7 @@ var (
 	outputFolder   = "gomd-output"
 	serve          = false
 	port           = "8000"
-	skipDirs       = ".git,npm"
+	skipDirs       = ".git"
 	assetsExt      = "png,svg,jpg,jpeg,webp,gif,ico,avif,bmp,tiff,apng,mp4,webm,mp3,wav,ogg,woff,woff2,ttf,otf,eot,json,xml,txt,pdf"
 	requestTimeout = 10
 	useMarked      = false
