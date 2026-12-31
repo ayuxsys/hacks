@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>gomd</title>
+
+  <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.9.0/github-markdown.css"
+      integrity="sha512-Bd/RX8s9u+drmrbStb97epNeqa2iINwkWTPadQUvBNkcBmwFoHPWKEU5LnMsZLDR3JJ0fqAD1aksFPXBm50Xzw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+  />
+
+  <!-- Starry Night syntax highlighting colors -->
+  <link
+    rel="stylesheet"
+    href="https://esm.sh/@wooorm/starry-night@3/style/both"
+  >
+
+  <style>
+    .markdown-body {
+      box-sizing: border-box;
+      min-width: 200px;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 45px;
+    }
+
+    @media (max-width: 767px) {
+      .markdown-body {
+        padding: 15px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #0d1117;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <article class="markdown-body">
+      {{ .Markdown }}
+  </article>
+
+  <script type="module">
+    import {
+      common,
+      createStarryNight
+    } from 'https://esm.sh/@wooorm/starry-night@3?bundle';
+
+    import {
+      toDom
+    } from 'https://esm.sh/hast-util-to-dom@4?bundle';
+
+    // Initialize Starry Night
+    const starryNight = await createStarryNight(common);
+
+    // Find all code blocks
+    const codeBlocks = document.querySelectorAll(
+      'pre code[class*="language-"]'
+    );
+
+    for (const code of codeBlocks) {
+      const language = Array.from(code.classList)
+        .find(name => name.startsWith('language-'))
+        ?.slice('language-'.length);
+
+      if (!language) continue;
+
+      // Find corresponding grammar
+      const scope = starryNight.flagToScope(language);
+
+      if (!scope) continue;
+
+      // Highlight source code
+      const tree = starryNight.highlight(
+        code.textContent,
+        scope
+      );
+
+      // Replace plain text with highlighted DOM
+      code.replaceChildren(
+        toDom(tree, { fragment: true })
+      );
+    }
+  </script>
+  <footer
+      style="
+          text-align: center;
+          padding: 1rem;
+          font-size: 0.9rem;
+          color: #666;
+      "
+  >
+      Made with ♥️ by
+      <a
+          href="https://github.com/ayuxsys"
+          target="_blank"
+          style="color: #555; text-decoration: none"
+      >
+          @ayuxsys
+      </a>
+  </footer>
+</body>
+</html>

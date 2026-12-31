@@ -18,6 +18,7 @@ var (
 	skipDirs       = ".git,npm"
 	assetsExt      = "png,svg,jpg,jpeg,webp,gif,ico,avif,bmp,tiff,apng,mp4,webm,mp3,wav,ogg,woff,woff2,ttf,otf,eot,json,xml,txt,pdf"
 	requestTimeout = 10
+	useMarked      = false
 )
 
 func init() {
@@ -34,6 +35,7 @@ func parseFlags() {
 	pflag.StringVarP(&port, "port", "p", port, "target port to start the webserver on")
 	pflag.StringVar(&skipDirs, "skip", skipDirs, "comma seperated list to directories to skip")
 	pflag.StringVar(&assetsExt, "assets-ext", assetsExt, "comma seperated file extension to allow in assets")
+	pflag.BoolVar(&useMarked, "marked", useMarked, "explictly use marked as markdown parser (otherwise used as fallback when github API fails)")
 
 	pflag.Parse()
 }
